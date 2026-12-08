@@ -1,0 +1,98 @@
+.hero {
+  padding: 5rem 1.5rem 4rem;
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* Terminal */
+.terminal {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-900);
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.6rem 1rem;
+  background: var(--bg-800);
+  border-bottom: 1px solid var(--border);
+}
+
+.dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+}
+.dot-red    { background: #ff5f57; }
+.dot-yellow { background: #febc2e; }
+.dot-green  { background: #28c840; }
+
+.terminal-title { font-size: 0.78rem; margin-left: auto; }
+
+.terminal-body {
+  padding: 1.2rem 1.4rem;
+  font-size: 0.82rem;
+  line-height: 1.75;
+  min-height: 260px;
+}
+
+.t-line { white-space: pre-wrap; word-break: break-all; }
+.t-cmd  { color: var(--amber); }
+.t-out  { color: var(--text-primary); }
+.t-ok   { color: var(--teal); }
+.t-json { color: #94a3b8; }
+
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+.cursor {
+  display: inline-block;
+  color: var(--amber);
+  animation: blink 1s step-end infinite;
+  margin-left: 1px;
+}
+
+/* Hero copy */
+.hero-copy { display: flex; flex-direction: column; gap: 1rem; }
+
+.hero-name {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.hero-tagline {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 600px;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.cta-btn {
+  font-size: 0.82rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--amber);
+  background: transparent;
+  transition: background 0.2s, border-color 0.2s;
+}
+.cta-btn:hover {
+  background: var(--bg-800);
+  border-color: var(--amber);
+}
+
+@media (max-width: 480px) {
+  .terminal-body { font-size: 0.72rem; padding: 1rem; }
+  .hero-name { font-size: 1.6rem; }
+}

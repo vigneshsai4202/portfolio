@@ -1,0 +1,124 @@
+.journey-intro {
+  font-size: 0.95rem;
+  max-width: 680px;
+  margin-bottom: 2rem;
+  line-height: 1.65;
+}
+
+.journey-path {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Each step row: connector column + content column */
+.journey-step {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 0 1.25rem;
+}
+
+/* Connector: number + vertical line */
+.journey-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 0.15rem;
+}
+
+.journey-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-900);
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.journey-line {
+  width: 1px;
+  flex: 1;
+  min-height: 1.5rem;
+  background: var(--border);
+  margin: 4px 0;
+}
+
+/* Content */
+.journey-content {
+  padding-bottom: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Last step — no bottom padding needed */
+.journey-step:last-child .journey-content {
+  padding-bottom: 0;
+}
+
+.journey-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.journey-phase {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.journey-badge {
+  font-size: 0.68rem;
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-900);
+}
+
+.journey-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+/* Teal variant pill for AI steps */
+.pill-teal {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--teal);
+  color: var(--teal);
+  background: var(--bg-900);
+}
+
+.journey-desc {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  max-width: 620px;
+}
+
+/* "Next" step — slightly muted to signal in-progress */
+.journey-step--next .journey-content {
+  opacity: 0.8;
+}
+
+@media (max-width: 480px) {
+  .journey-step {
+    grid-template-columns: 36px 1fr;
+    gap: 0 0.9rem;
+  }
+  .journey-num {
+    width: 28px;
+    height: 28px;
+    font-size: 0.65rem;
+  }
+}
